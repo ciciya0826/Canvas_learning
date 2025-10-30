@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <canvas
+      id="canvas"
+      width="800"
+      height="800"
+      style="background-color: #c1c1c1; margin: 20px"
+    >
+    </canvas>
+
+    <script>
+      const c = document.getElementById("canvas");
+      const ctx = c.getContext("2d");
+
+      //clip 配合路径 文字只能显示在clip的区域内
+      ctx.rect(0,0,200,100)
+      ctx.clip()
+      ctx.fillStyle = "green";
+      ctx.font = "44px Times New Roman";
+      ctx.fillText("hello canvas", 50, 50); 
+    </script>
+  </body>
+</html>

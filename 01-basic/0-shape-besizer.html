@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <canvas
+      id="canvas"
+      width="800"
+      height="800"
+      style="background-color: #c1c1c1; margin: 20px"
+    >
+    </canvas>
+
+    <script>
+      const c = document.getElementById("canvas");
+      const ctx = c.getContext("2d");
+
+      //二阶 quadraticCurveTo
+      ctx.beginPath();
+      ctx.moveTo(100, 200);
+      ctx.quadraticCurveTo(200, 500, 400, 400); //控制点 终点
+      ctx.stroke();
+      //辅助点
+      ctx.beginPath();
+      ctx.fillStyle = "red";
+      ctx.fillRect(100, 200, 10, 10);
+      ctx.fillRect(200, 500, 10, 10);
+      ctx.fillRect(400, 400, 10, 10);
+
+      //三阶 bezierCurveTo
+      ctx.beginPath()
+      ctx.moveTo(100,300)
+      ctx.bezierCurveTo(20,700,200,100,700,500)
+      //靠近起点的控制点 靠近终点的控制点 终点
+      ctx.stroke()
+    </script>
+  </body>
+</html>

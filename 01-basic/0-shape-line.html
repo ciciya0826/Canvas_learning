@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <canvas
+      id="canvas"
+      width="800"
+      height="800"
+      style="background-color: #c1c1c1; margin: 20px"
+    >
+    </canvas>
+
+    <script>
+      const c = document.getElementById("canvas");
+      const ctx = c.getContext("2d"); // 2d绘图
+
+      ctx.moveTo(0, 10); //画笔的起点
+      ctx.lineTo(200, 10); //直线的终点
+      ctx.lineWidth = 50;
+      ctx.strokeStyle = "red";
+      ctx.stroke();
+
+      ctx.moveTo(10, 50); //没有重置路径
+      ctx.lineTo(500, 80);
+      ctx.lineWidth = 20;
+      ctx.strokeStyle = "blue";
+      ctx.stroke();
+
+      ctx.beginPath(); //新建路径
+      ctx.moveTo(40, 90);
+      ctx.lineTo(50, 10);
+      ctx.lineWidth = 30;
+      ctx.strokeStyle = "yellow";
+      ctx.stroke();
+
+      //三角形
+      ctx.beginPath();
+      ctx.moveTo(0, 600);
+      ctx.lineTo(50, 600);
+      ctx.lineTo(40, 300);
+      //   ctx.lineTo(0, 600);
+      ctx.closePath(); //路径闭合
+      ctx.fillStyle = "green";
+      ctx.fill(); //填充
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = "yellow";
+      ctx.stroke();
+
+      //矩形 rect()
+      ctx.beginPath();
+      ctx.rect(200, 50, 80, 90); //坐标 宽 高
+      ctx.strokeStyle = "yellow";
+      ctx.stroke();
+      //strokeRect() fillRect()
+      ctx.beginPath();
+      ctx.fillStyle = "red";
+      ctx.fillRect(400, 60, 30, 20);    //新画填充矩形
+      ctx.strokeStyle = "yellow";
+      ctx.strokeRect(400, 0, 60, 50);
+    </script>
+  </body>
+</html>

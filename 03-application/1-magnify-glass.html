@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <canvas
+      id="canvas"
+      style="display: block; margin: 0 auto; border: 1px solid #aaa"
+    >
+    </canvas>
+
+    <canvas id="offCanvas" style="display: none"> </canvas>
+
+    <script>
+      var canvas = document.getElementById("canvas");
+      var ctx = canvas.getContext("2d");
+
+      var offCanvas = document.getElementById("offCanvas");
+      var offCtx = offCanvas.getContext("2d");
+
+      var height = 1080;
+      var width = 1080;
+      var scale = 2; //缩放比例
+      var isMouseDown = false;
+      canvas.height = height / scale;
+      canvas.width = width / scale;
+      offCanvas.height = height;
+      offCanvas.width = width;
+
+      var img = new Image();
+      img.src = "../images/pattern.jpg";
+      img.onload = function () {
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        offCtx.drawImage(img, 0, 0, offCanvas.width, offCanvas.height);
+      };
+
+      canvas.onmousedown = function (e) {
+        e.preventDefault();
+        console.log(e);
+        isMouseDown = true;
+        point = {
+          x: e.offsetX,
+          y: e.offsetY,
+        };
+        drawCanvasWithMagnifier(true, point);
+      };
+
+      canvas.onmouseup = function (e) {
+        e.preventDefault();
+        isMouseDown = false;
+        drawCanvasWithMagnifier(false);
+      };
+
+      canvas.onmouseout = function (e) {
+        e.preventDefault();
+        isMouseDown = false;
+        drawCanvasWithMagnifier(false);
+      };
+
+      canvas.onmousemove = function (e) {
+        e.preventDefault();
+        if (isMouseDown === true) {
+          point = {
+            x: e.offsetX,
+            y: e.offsetY,
+          };
+          drawCanvasWithMagnifier(true, point);
+        }
+      };
+
+      function drawCanvasWithMagnifier(isShowMagnifier, point) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        if (isShowMagnifier === true) {
+          drawMagnifier(point);
+        }
+      }
+
+      function drawMagnifier(point) {
+        var r = 200; //放大镜的半径
+
+        var sx = point.x * scale - r;
+        var sy = point.y * scale - r;
+
+        var dx = point.x - r;
+        var dy = point.y - r;
+
+        ctx.save();
+        ctx.lineWidth = 10;
+        ctx.strokeStyle = "#ccc";
+
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, r, 0, Math.PI * 2, false);
+        ctx.stroke();
+        ctx.clip();
+
+        ctx.drawImage(
+          offCanvas,
+          sx,
+          sy,
+          r * scale,
+          r * scale,
+          dx,
+          dy,
+          r * scale,
+          r * scale
+        );
+        ctx.restore();
+      }
+    </script>
+  </body>
+</html>
